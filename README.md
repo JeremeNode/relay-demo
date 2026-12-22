@@ -1,28 +1,33 @@
 # Relay | Smartsheet design exploration
 
-**[Live Demo](https://jeremenode.github.io/relay-demo/)** · Independent, AI-assisted feature prototype.
+**[Live Demo](https://jeremenode.github.io/relay-demo/)** · Independent, AI-assisted prototype
 
-**Before:** Smartsheet helps teams track projects, assign tasks, route approvals and [automate notifications](https://help.smartsheet.com/learning-track/build-automated-workflows/see-workflow-automation-action).
+**30-second test:** Open the top-right role pill → **Scenarios** → **Approval withdrawn** → **I’ve paused** → **Confirm pause**. Switch to **Jamie (Mgr)** and look for **Leo confirmed a pause**.
 
-**What I designed:** Relay adds a proposed coordination layer that keeps assigned work aligned with changing dependencies and approvals. It requests a pause when requirements change, tracks the worker's response, and escalates unanswered requests.
+## Situation: The hidden cost of changing plans
 
-**30-second test:** Open the top-right role pill → **Scenarios** → **Approval withdrawn** → **I’ve paused** → **Confirm pause**. Switch to **Jamie (Mgr)** and look for **Leo confirmed a pause** in the Relay pane.
+Project managers have quietly become responsible for keeping yesterday’s instructions valid as circumstances change. When teams act on outdated instructions, they risk doing work twice.
 
-## The problem I found
+Two Smartsheet customer discussions illustrate the problem:
 
-**Project managers have quietly become responsible for keeping yesterday’s instructions valid as circumstances change.**
+- **50+ concurrent projects per manager:** Automated reminders reached people whose work couldn't begin. Constantly adjusting finish dates wasn't practical; the team adopted a formula and checkbox workaround. [Customer discussion](https://community.smartsheet.com/en/discussion/85757/status-update-requests-when-predecessor-tasks-have-not-yet-been-completed)
+- **100+ interdependent onboarding tasks:** A healthcare team used helper columns, readiness checkboxes and nested formulas to trace delays. Finding the original blocker across several dependencies remained difficult. [Customer discussion](https://community.smartsheet.com/en/discussion/137725/tracing-predecessors-of-late-tasks)
 
-Two actual Smartsheet community discussions helped me understand the problem:
+## Complication: A notification is not confirmation
 
-- **50+ concurrent projects per project manager:** A team’s automated reminders reached employees whose predecessor tasks were still incomplete. Constantly adjusting planned finish dates wasn't practical. A formula and checkbox workaround helped. [Customer discussion](https://community.smartsheet.com/en/discussion/85757/status-update-requests-when-predecessor-tasks-have-not-yet-been-completed)
-- **100+ interdependent onboarding tasks:** A healthcare team used helper columns, readiness checkboxes and nested formulas to trace what was blocking physician onboarding. Identifying the original blocker across multiple dependencies remained difficult. [Customer discussion](https://community.smartsheet.com/en/discussion/137725/tracing-predecessors-of-late-tasks)
+Smartsheet already supports [task assignments, approvals and automated notifications](https://help.smartsheet.com/learning-track/build-automated-workflows/see-workflow-automation-action). But sending instructions and knowing whether they are still valid are different problems. I wanted to explore what happens when the conditions change after work has already begun.
 
-## My design contribution
+## Resolution: Relay
 
-I explored how to take this coordination burden off project managers without taking control away from them. Relay gives employees a work queue that reflects task readiness and gives managers a clear view of unresolved dependencies and pause requests.
+I designed Relay to keep employees' work queues aligned with current approvals and dependencies. When an approval is withdrawn, Relay requests a pause, records whether the worker confirms it, and escalates unanswered requests. A manager must clear the hold before work resumes.
 
-The demo takes the problem one step further: an artwork approval changes after printing has started. Relay asks the worker to stop and reports a confirmed pause only after the worker acknowledges it. A missing response is escalated, and restarting requires approval and release.
+The intended benefit is less rework and fewer manual follow-ups, while keeping managers in control. The interactive demo shows the approval reversal and confirmation in both employee and manager views.
 
-The intended benefit is less avoidable rework, fewer unnecessary follow-ups, and greater confidence that people are acting on current instructions. These are design goals, not measured customer outcomes.
+## The decision
 
-Built with HTML, CSS and JavaScript. The Bellevue scenario is fictional; Relay is not an official Smartsheet feature or a live integration.
+- **Test Relay:** Run a small pilot to measure unnecessary follow-ups, outdated instructions acted on, and time to confirm a pause.
+- **Keep the current approach:** Continue using existing rules and manual follow-ups, accepting the coordination effort that comes with them.
+
+I recommend testing the concept before committing to a broader rollout.
+
+Built with HTML, CSS and JavaScript. The scenario is fictional. This is not an official Smartsheet feature, a live integration, or evidence of measured customer outcomes.
