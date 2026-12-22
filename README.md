@@ -7,4 +7,4 @@
 - **Business value:** Reduce avoidable rework and manual follow-ups while keeping managers in control. I would validate this through a small pilot.
 - **30-second test:** Top-right role pill → **Scenarios** → **Approval withdrawn** → **I’ve paused** → **Confirm pause** → **Jamie (Mgr)**.
 
-*Independent, AI-assisted HTML/CSS/JavaScript prototype. Simulated workflow, not an official Smartsheet feature.*
+*Not an official Smartsheet feature.*
